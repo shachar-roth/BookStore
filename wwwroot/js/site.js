@@ -119,6 +119,7 @@ const orderSummaryType = document.querySelector("[data-order-summary-type]");
 const orderSummaryQuantity = document.querySelector("[data-order-summary-quantity]");
 const orderSummaryDelivery = document.querySelector("[data-order-summary-delivery]");
 const orderSummaryTotal = document.querySelector("[data-order-summary-total]");
+const orderPaypalAmount = document.querySelector("[data-order-paypal-amount]");
 const copyOrderReferenceButton = document.querySelector("[data-copy-order-reference]");
 const copyOrderReferenceLabel = document.querySelector("[data-copy-order-label]");
 
@@ -171,6 +172,7 @@ if (orderReference || inlineOrderReference || orderPaymentSummary || copyOrderRe
     if (orderSummaryQuantity) orderSummaryQuantity.textContent = String(quantity);
     if (orderSummaryDelivery) orderSummaryDelivery.textContent = deliveryText;
     if (orderSummaryTotal) orderSummaryTotal.textContent = `${total} שח`;
+    if (orderPaypalAmount) orderPaypalAmount.textContent = `${total} שח`;
 
     orderPaymentSummary.hidden = false;
   }

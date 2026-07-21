@@ -1013,7 +1013,7 @@ a {
 
 .payment-options {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
   margin: 1.5rem 0;
 }
@@ -1044,6 +1044,11 @@ a {
 }
 
 .payment-link-button {
+  text-align: center;
+}
+
+.paypal-payment-amount {
+  margin: 0;
   text-align: center;
 }
 
