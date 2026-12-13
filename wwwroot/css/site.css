@@ -77,6 +77,12 @@ a {
   padding: 1rem 0;
 }
 
+.site-title {
+  display: flex;
+  justify-self: center;
+  margin: 0;
+}
+
 .navbar-brand {
   display: flex;
   align-items: center;
@@ -394,7 +400,7 @@ a {
   max-width: 720px;
 }
 
-.store-book-content h2 {
+.store-book-content h3 {
   font-size: clamp(2.3rem, 4.5vw, 4rem);
   line-height: 1.02;
   margin: 0 0 1rem;
@@ -413,7 +419,8 @@ a {
   direction: rtl;
 }
 
-.character-content h2 {
+.character-content h2,
+.character-content h3 {
   font-size: clamp(2rem, 3.5vw, 3rem);
   line-height: 1;
   margin: 0 0 0.85rem;

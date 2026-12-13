@@ -15,7 +15,16 @@
     <header>
         <div class="container site-header">
             <img class="series-icon" src="~/media/branding/series-icon.png" alt="" aria-hidden="true" />
-            <a class="navbar-brand" asp-area="" asp-page="/Index">עין המלך</a>
+            @if (ViewContext.RouteData.Values["page"] as string == "/Index")
+            {
+                <h1 class="site-title">
+                    <a class="navbar-brand" asp-area="" asp-page="/Index">@ViewData["Title"]</a>
+                </h1>
+            }
+            else
+            {
+                <a class="navbar-brand" asp-area="" asp-page="/Index">עין המלך</a>
+            }
             <img class="series-icon" src="~/media/branding/series-icon.png" alt="" aria-hidden="true" />
         </div>
     </header>
