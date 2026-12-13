@@ -2,6 +2,7 @@ using System.Net;
 using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
+using System.Xml.Linq;
 using BookBoutique.Models;
 using BookBoutique.Pages;
 using QRCoder;
@@ -45,14 +46,14 @@ public sealed partial class StaticSiteExporter
 
         var pages = new List<SnapshotPage>
         {
-            new("/", "index.html"),
-            new("/FirstChapters", "first-chapters.html"),
-            new("/Order", "order.html"),
+            new("/", "index.html", IncludeInSitemap: true),
+            new("/FirstChapters", "first-chapters.html", IncludeInSitemap: true),
+            new("/Order", "order.html", IncludeInSitemap: true),
             new("/OrderDetails", "order-details.html"),
             new("/order-thanks", "order-thanks.html"),
-            new("/Bonus", "bonus.html"),
+            new("/Bonus", "bonus.html", IncludeInSitemap: true),
             new("/Podcast", "podcast.html"),
-            new("/TheWorld", "the-world.html"),
+            new("/TheWorld", "the-world.html", IncludeInSitemap: true),
             new("/Lecture", "lecture.html"),
             new("/UlpanaMap", "ulpana-map.html"),
             new("/Privacy", "privacy.html")
@@ -61,7 +62,8 @@ public sealed partial class StaticSiteExporter
         foreach (var item in publishedBonusItems)
         {
             var slug = BonusChapterModel.CreateSlug(item);
-            pages.Add(new($"/Bonus/Chapter/{slug}", $"bonus/{slug}.html"));
+            pages.Add(new($"/Bonus/Chapter/{slug}", $"bonus/{slug}.html",
+                IncludeInSitemap: !string.IsNullOrWhiteSpace(item.PdfFileName)));
         }
 
         foreach (var page in pages)
@@ -70,7 +72,24 @@ public sealed partial class StaticSiteExporter
         }
 
         CopyPublicAssets();
+        await WriteSitemapAsync(pages, cancellationToken);
         await WriteBonusQrCodesAsync(publishedBonusItems, cancellationToken);
+    }
+
+    private async Task WriteSitemapAsync(IEnumerable<SnapshotPage> pages, CancellationToken cancellationToken)
+    {
+        XNamespace ns = "http://www.sitemaps.org/schemas/sitemap/0.9";
+        var sitemap = new XElement(ns + "urlset");
+        foreach (var page in pages.Where(page => page.IncludeInSitemap))
+        {
+            // Cloudflare redirects index.html to / and strips .html from other pages.
+            var path = page.OutputPath == "index.html" ? "" : Path.ChangeExtension(page.OutputPath, null);
+            sitemap.Add(new XElement(ns + "url", new XElement(ns + "loc", $"{PublicBaseUrl}/{path}")));
+        }
+
+        await File.WriteAllTextAsync(Path.Combine(_outputRoot, "sitemap.xml"), sitemap.ToString(), cancellationToken);
+        await File.WriteAllTextAsync(Path.Combine(_outputRoot, "robots.txt"),
+            $"Sitemap: {PublicBaseUrl}/sitemap.xml\n", cancellationToken);
     }
 
     private async Task SnapshotPageAsync(HttpClient httpClient, SnapshotPage page, CancellationToken cancellationToken)
@@ -219,7 +238,7 @@ public sealed partial class StaticSiteExporter
         throw new DirectoryNotFoundException("Could not locate BookBoutique.csproj from the current directory.");
     }
 
-    private sealed record SnapshotPage(string Route, string OutputPath);
+    private sealed record SnapshotPage(string Route, string OutputPath, bool IncludeInSitemap = false);
 
     [GeneratedRegex("<link[^>]+BookBoutique\\.styles\\.css[^>]*>\\s*", RegexOptions.IgnoreCase)]
     private static partial Regex ScopedCssLinkRegex();
