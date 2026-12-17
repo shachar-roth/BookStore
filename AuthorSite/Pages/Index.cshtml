@@ -1,0 +1,57 @@
+@page "/"
+@inject Journal Journal
+@{
+    ViewData["Title"] = "שקד שירה רוט | סופרת ותסריטאית, מחברת סדרת עין המלך";
+    ViewData["Description"] = "האתר של שקד שירה רוט, סופרת פנטזיה יהודית לנוער. לקריאת הפרקים הראשונים של עין המלך והנערה בנקבה, סיפורים מחדר הכתיבה והיכרות עם דיסלקציה מוצאים לאור.";
+    var posts = Journal.Read().Take(3).ToArray();
+}
+<section class="hero wrap">
+    <div class="intro">
+        <p class="kicker">סופרת ותסריטאית</p>
+        <h1>שקד שירה רוט</h1>
+        <p class="lead">אני כותבת פנטזיה יהודית לנוער, ומחברת סדרת הספרים ״עין המלך״. ברוכים הבאים לעולם שלי, שבו סודות עתיקים מסתתרים במקומות הכי מוכרים.</p>
+        <div class="actions">
+            <a class="button" href="#books">
+                <svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 4v15q5-1 10 2 5-3 10-2V4q-5-1-10 2v15"/></svg>
+                לספרים שלי
+            </a>
+            <a class="button outline" href="/about">עוד עליי</a>
+        </div>
+    </div>
+    <div class="portrait">
+        <img class="photo" src="/assets/shaked.jpg" alt="שקד שירה רוט" fetchpriority="high">
+        <img class="blossoms" src="/assets/almond.svg" alt="">
+        <img class="birds" src="/assets/birds.svg" alt="">
+    </div>
+</section>
+<section id="books">
+    <div class="wrap feature">
+        <div>
+            <p class="kicker">סדרת עין המלך</p>
+            <h2>הנערה בנקבה</h2>
+            <p>נוגה ראובני בת ה־16 לא מבינה למה דווקא היא התקבלה לאולפנה היוקרתית ביותר בארץ. בין קירות האבן מחכה לה סוד ששמור במשפחתה כבר אלפיים שנה.</p>
+            <div class="actions">
+                <a class="button light" href="@(Site.Books)/first-chapters">לקריאת שישה פרקים בחינם</a>
+                <a class="textlink" href="@(Site.Books)/">לאתר הסדרה ולרכישה</a>
+            </div>
+        </div>
+        <a class="cover" href="@(Site.Books)/"><img src="/assets/book.png" alt="עין המלך והנערה בנקבה, לאתר הסדרה"></a>
+    </div>
+</section>
+@if (posts.Length > 0)
+{
+    <section class="wrap journal">
+        <div class="row"><h2>מחדר הכתיבה</h2><a class="textlink" href="/blog">לכל הרשומות</a></div>
+        <partial name="_Posts" model="posts" />
+    </section>
+}
+<section class="imprint">
+    <div class="wrap feature">
+        <div>
+            <h2>דיסלקציה מוצאים לאור</h2>
+            <p>״הרבה זמן הרגשתי שהדיסלקציה שלי היא משהו שאני צריכה להסתיר כדי שייקחו אותי ברצינות. אבל היום, כסופרת, אני רוצה שהיא תהיה חלק מהסיפור שלי.״</p>
+            <a class="textlink" href="/publishing">הסיפור של ההוצאה</a>
+        </div>
+        <img class="logo" src="/assets/imprint.jpg" alt="לוגו דיסלקציה מוצאים לאור" loading="lazy">
+    </div>
+</section>

@@ -1,0 +1,68 @@
+@{
+    var path = Context.Request.Path.Value ?? "/";
+    var title = ViewData["Title"];
+    var description = ViewData["Description"];
+    var links = new[] { ("/", "בית"), ("/about", "עליי"), ("/#books", "הספרים שלי"), ("/publishing", "ההוצאה לאור"), ("/blog", "בלוג") };
+}
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@title</title>
+    <meta name="description" content="@description">
+    <link rel="canonical" href="@(Site.Root + path)">
+    <meta property="og:title" content="@title">
+    <meta property="og:description" content="@description">
+    <meta property="og:image" content="@(Site.Root)/assets/portrait.jpg">
+    <meta property="og:url" content="@(Site.Root + path)">
+    <meta property="og:locale" content="he_IL">
+    <link rel="icon" href="/assets/quill.svg">
+    <link rel="preload" href="/assets/frank-ruhl-libre-hebrew-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/site.css" asp-append-version="true">
+</head>
+<body>
+    <a href="#main" class="skip">דילוג לתוכן</a>
+    <header>
+        <div class="wrap top">
+            <a class="brand" href="/"><img src="/assets/quill.svg" alt="" width="44" height="48">שקד שירה רוט</a>
+            <button type="button" class="toggle" aria-expanded="false" aria-controls="nav" aria-label="תפריט">
+                <svg viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></svg>
+            </button>
+            <nav id="nav" aria-label="ניווט ראשי">
+                @foreach (var (url, name) in links)
+                {
+                    <a href="@url" aria-current="@(path == url ? "page" : null)">@name</a>
+                }
+            </nav>
+            <a class="button outline updates" href="@Site.Newsletter">
+                <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
+                <span>הרשמה לעדכונים</span>
+            </a>
+        </div>
+    </header>
+    <main id="main">@RenderBody()</main>
+    <footer>
+        <div class="wrap foot">
+            <span>© @DateTime.Today.Year שקד שירה רוט</span>
+            <a href="/publishing">דיסלקציה מוצאים לאור</a>
+            <a href="@Site.TikTok">טיקטוק</a>
+            <a href="mailto:shakedshira+website@@gmail.com">יצירת קשר</a>
+        </div>
+    </footer>
+    <script>
+        const toggle = document.querySelector('.toggle');
+        function setOpen(open) {
+            toggle.setAttribute('aria-expanded', String(open));
+        }
+        toggle.onclick = () => setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+        document.querySelector('nav').onclick = () => setOpen(false);
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+                setOpen(false);
+                toggle.focus();
+            }
+        });
+    </script>
+</body>
+</html>

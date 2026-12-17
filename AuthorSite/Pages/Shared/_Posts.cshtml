@@ -1,0 +1,18 @@
+@model IEnumerable<Post>
+<div class="entries">
+    @foreach (var post in Model)
+    {
+        <article>
+            <p class="kicker">@post.Category</p>
+            @if (Context.Request.Path == "/")
+            {
+                <h3><a href="@post.Path">@post.Title</a></h3>
+            }
+            else
+            {
+                <h2><a href="@post.Path">@post.Title</a></h2>
+            }
+            <p>@post.Summary</p>
+        </article>
+    }
+</div>

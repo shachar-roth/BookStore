@@ -1,0 +1,42 @@
+@page "/blog/{slug?}"
+@inject Journal Journal
+@{
+    var posts = Journal.Read();
+    var slug = RouteData.Values["slug"] as string;
+    var post = posts.Find(p => p.Slug == slug);
+    if (slug != null && post == null) Response.StatusCode = 404;
+    ViewData["Title"] = (post?.Title ?? "מחדר הכתיבה") + " | הבלוג של שקד שירה רוט";
+    ViewData["Description"] = post?.Summary ?? "עדכונים על סדרת עין המלך, תרגילי כתיבה ומחשבות על פנטזיה ומדע בדיוני.";
+}
+@if (slug == null)
+{
+    <section class="wrap journal">
+        <p class="kicker">הבלוג של שקד שירה רוט</p>
+        <h1>מחדר הכתיבה</h1>
+        <partial name="_Posts" model="posts" />
+        <a class="textlink" href="@Site.Newsletter">לקבלת עדכונים במייל</a>
+    </section>
+}
+else if (post != null)
+{
+    <article class="wrap prose entry">
+        <p class="kicker">@post.Category</p>
+        <h1>@post.Title</h1>
+        <p class="lead">@post.Summary</p>
+        @foreach (var paragraph in post.Body.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+        {
+            <p>@paragraph</p>
+        }
+        <div class="actions">
+            @if (post.Source != null)
+            {
+                <a class="button" href="@post.Source">@(new Uri(post.Source).Host == "www.tiktok.com" ? "לצפייה בטיקטוק" : "למקור")</a>
+            }
+            <a class="textlink" href="/blog">לכל הרשומות</a>
+        </div>
+    </article>
+}
+else
+{
+    <div class="wrap journal"><h1>הרשומה לא נמצאה</h1><a href="/blog">חזרה לבלוג</a></div>
+}

@@ -1,0 +1,41 @@
+@page "/admin"
+@model AdminModel
+@{
+    ViewData["Title"] = "ניהול הבלוג";
+}
+<section class="wrap editor">
+    <p class="kicker">ניהול הבלוג במחשב המקומי</p>
+    <h1>@(Model.Existing == null ? "רשומה חדשה" : "עריכת רשומה")</h1>
+    <p>שמירה מעדכנת את האתר המקומי. הרשומות יופיעו באתר הציבורי לאחר הפריסה הבאה.</p>
+    @if (Request.Query.ContainsKey("saved") && Model.Existing != null && Request.Method == "GET")
+    {
+        <p role="status">השינויים נשמרו. <a class="textlink" href="/blog/@Model.Existing">לצפייה ברשומה</a></p>
+    }
+    <form method="post" asp-page-handler="Save">
+        <div asp-validation-summary="All"></div>
+        <input asp-for="Existing" type="hidden">
+        <label>כותרת<input asp-for="Input.Title" required maxlength="100"></label>
+        <label>כתובת קצרה באנגלית (אותיות קטנות, ספרות ומקפים)
+            <input asp-for="Input.Slug" dir="ltr" required readonly="@(Model.Existing != null)" maxlength="80" pattern="[a-z0-9]+(-[a-z0-9]+)*">
+        </label>
+        <label>קטגוריה<input asp-for="Input.Category" required maxlength="40"></label>
+        <label>תקציר<textarea asp-for="Input.Summary" required maxlength="240" rows="2"></textarea></label>
+        <label>תוכן (כל פסקה בשורה חדשה)<textarea asp-for="Input.Body" required rows="8"></textarea></label>
+        <label>קישור למקור (רשות)<input asp-for="Input.Source" type="url" dir="ltr" pattern="https://.+"></label>
+        <div class="actions">
+            <button class="button" type="submit">שמירה מקומית</button>
+            <a class="textlink" href="/admin">רשומה חדשה</a>
+        </div>
+    </form>
+    <h2>רשומות בבלוג</h2>
+    @foreach (var post in Model.Posts)
+    {
+        <div class="row">
+            <a class="textlink" href="/admin?edit=@post.Slug">@post.Title</a>
+            <form method="post" asp-page-handler="Delete" onsubmit="return confirm('למחוק את הרשומה מהבלוג המקומי?')">
+                <input type="hidden" name="slug" value="@post.Slug">
+                <button type="submit">מחיקה</button>
+            </form>
+        </div>
+    }
+</section>

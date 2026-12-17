@@ -1,0 +1,24 @@
+name: Deploy author site
+on: workflow_dispatch
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: Cloudflare
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Export author site
+        working-directory: AuthorSite
+        run: dotnet run --configuration Release -- export-static
+      - uses: cloudflare/wrangler-action@v3
+        with:
+          workingDirectory: AuthorSite
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: dfd37999070f7d447cb12716687a92f1
+          wranglerVersion: "4"
+          command: deploy

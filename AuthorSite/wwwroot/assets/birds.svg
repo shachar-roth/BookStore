@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 148" fill="#245356">
+ <defs>
+  <path id="swallow" d="M1 7Q24 8 39 21Q45 18 50 20L58 20 51 23Q45 28 38 28Q31 40 5 49L19 39 16 39Q21 37 26 29L5 32 16 27 4 24 26 25Q22 19 13 15L16 15Z"/>
+ </defs>
+ <use href="#swallow" transform="translate(11 80) rotate(-17)"/>
+ <use href="#swallow" transform="translate(84 32) rotate(-6) scale(.67)"/>
+ <use href="#swallow" transform="translate(75 107) rotate(7) scale(.42)"/>
+ <use href="#swallow" transform="translate(140 14) rotate(-18) scale(.38)"/>
+</svg>
