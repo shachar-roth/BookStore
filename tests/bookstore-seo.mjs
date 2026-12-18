@@ -48,6 +48,28 @@ test("the series and books reference the visible author and publisher", () => {
   assert.equal(books[0].publisher["@id"], get("Organization")["@id"]);
 });
 
+test("the HTML sample contains the introduction and all six chapters without JavaScript", () => {
+  const sections = JSON.parse(readFileSync(new URL("../App_Data/first-chapters.json", import.meta.url), "utf8"));
+  const html = read("first-chapters.html");
+  assert.match(html, /class="pdf-book-viewer"/);
+  const article = html.match(/<article class="sample-text"[^>]*>([\s\S]*?)<\/article>/)[1]
+    .replace(/&#x([\da-f]+);/gi, (_, hex) => String.fromCodePoint(parseInt(hex, 16)))
+    .replaceAll("&quot;", '"');
+  assert.deepEqual(sections.map(s => s.Id), [
+    "prologue", "ein-hamelech", "chapter-1", "chapter-2", "chapter-3", "chapter-4", "chapter-5", "chapter-6"
+  ]);
+  for (const section of sections) {
+    assert(article.includes('href="#' + section.Id + '"'));
+    assert(article.includes('id="' + section.Id + '"'));
+    assert(article.includes("<h3>" + section.Title + "</h3>"));
+  }
+  const paragraphs = [...article.matchAll(/<p dir="auto">([^<]+)<\/p>/g)].map(match => match[1]);
+  assert.deepEqual(paragraphs, sections.flatMap(section => section.Paragraphs));
+  assert.doesNotMatch(article, /\uFFFD/);
+  assert.match(article, /שנת 586 לפני הספירה/);
+  assert.match(article, /מה הוא מסתיר\?[\s\S]+href="\/order"/);
+});
+
 test("reader and checkout keep order routes and delivery parameters", () => {
   assert.match(read("first-chapters.html"), /href="\/order"/);
   for (const method of ["self-pickup", "israel-mail"])

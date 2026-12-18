@@ -15,6 +15,7 @@ public class FirstChaptersModel : PageModel
     }
 
     public PdfBookViewerModel BookViewer { get; private set; } = new();
+    public IReadOnlyList<SampleSection> Sections => _firstChaptersStore.Sections;
 
     public async Task OnGetAsync()
     {

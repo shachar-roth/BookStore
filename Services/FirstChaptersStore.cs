@@ -1,9 +1,14 @@
+using System.Text.Json;
 using BookBoutique.Models;
 
 namespace BookBoutique.Services;
 
+public sealed record SampleSection(string Id, string Title, string[] Paragraphs);
+
 public sealed class FirstChaptersStore
 {
+    public IReadOnlyList<SampleSection> Sections { get; }
+
     private const string PdfFileName = "haneara-banikba-first-six-chapters.pdf";
     private const string PageDirectoryName = "haneara-banikba-first-six";
     private readonly string _pdfPath;
@@ -13,6 +18,9 @@ public sealed class FirstChaptersStore
 
     public FirstChaptersStore(IWebHostEnvironment environment, PdfPageImageRenderer pdfPageImageRenderer)
     {
+        var textPath = Path.Combine(environment.ContentRootPath, "App_Data", "first-chapters.json");
+        Sections = JsonSerializer.Deserialize<SampleSection[]>(File.ReadAllText(textPath))
+            ?? throw new InvalidDataException("Missing free sample text.");
         _pdfPageImageRenderer = pdfPageImageRenderer;
         _pdfPath = Path.Combine(environment.WebRootPath, "media", "free-chapters", PdfFileName);
         _pageImagesRoot = Path.Combine(environment.WebRootPath, "media", "free-chapters", "pages");

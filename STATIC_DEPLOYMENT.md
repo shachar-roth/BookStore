@@ -18,6 +18,8 @@ http://localhost:5099/Admin
 
 Use the admin pages to edit bonus chapters, podcasts, and the image gallery. Bonus chapters use uploaded PDF files. These changes update `App_Data` and `wwwroot/media`.
 
+The free sample on `/first-chapters` has two formats: the existing PDF reader and a Hebrew transcript in `App_Data/first-chapters.json`. If the sample changes, update both copies, keep the section IDs stable for bookmarks, and restart the app before previewing. The static export includes the transcript in the page HTML.
+
 ## Generate the static site
 
 After editing content, run:

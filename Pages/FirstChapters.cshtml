@@ -2,8 +2,45 @@
 @model BookBoutique.Pages.FirstChaptersModel
 @{
     ViewData["Title"] = "ששת הפרקים הראשונים";
+    ViewData["DocumentTitle"] = "עין המלך והנערה בנקבה | שישה פרקים לקריאה חינם מאת שקד שירה רוט";
 }
 
-<section class="bonus-chapter-reader">
+<section id="book-view" class="bonus-chapter-reader sample-preview">
+    <div class="sample-heading">
+        <h1>ששת הפרקים הראשונים</h1>
+        <a href="#reading">קריאה בטקסט רציף</a>
+    </div>
     <partial name="_PdfBookViewer" model="Model.BookViewer" />
 </section>
+
+<article class="sample-text" id="reading" aria-labelledby="sample-title">
+    <h2 id="sample-title">עין המלך והנערה בנקבה</h2>
+    <p class="sample-byline">מאת <a href="@(BookBoutique.Models.StorePage.AuthorSite)/">שקד שירה רוט</a></p>
+    <nav class="sample-contents" aria-label="תוכן הפרקים">
+        @foreach (var chapter in Model.Sections)
+        {
+            <a href="#@chapter.Id">@chapter.Title</a>
+        }
+    </nav>
+    <a href="#book-view">חזרה לדפדוף בספר</a>
+
+    @foreach (var chapter in Model.Sections)
+    {
+        <section id="@chapter.Id" class="sample-chapter">
+            <h3>@chapter.Title</h3>
+            @foreach (var paragraph in chapter.Paragraphs)
+            {
+                <p dir="auto">@paragraph</p>
+            }
+            <a href="#reading">לתוכן הפרקים</a>
+        </section>
+    }
+    @if (Model.BookViewer.EndPage is { } end)
+    {
+        <div class="sample-end">
+            <h3>@end.Title</h3>
+            <p>@end.Text.</p>
+            <a class="btn btn-accent" href="@end.ButtonUrl">@end.ButtonText</a>
+        </div>
+    }
+</article>
