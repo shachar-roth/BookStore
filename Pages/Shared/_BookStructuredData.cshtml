@@ -1,0 +1,52 @@
+@using BookBoutique.Models
+<script type="application/ld+json">
+{
+    "@@context": "https://schema.org",
+    "@@graph": [
+        {
+            "@@type": "Person",
+            "@@id": "@(StorePage.AuthorSite)/#author",
+            "name": "שקד שירה רוט",
+            "url": "@(StorePage.AuthorSite)/",
+            "sameAs": "https://www.tiktok.com/@@shakedshiraroth"
+        },
+        {
+            "@@type": "Organization",
+            "@@id": "@(StorePage.AuthorSite)/publishing#publisher",
+            "name": "דיסלקציה מוצאים לאור",
+            "url": "@(StorePage.AuthorSite)/publishing"
+        },
+        {
+            "@@type": "BookSeries",
+            "@@id": "@(StorePage.Origin)/#series",
+            "name": "עין המלך",
+            "url": "@(StorePage.Origin)/",
+            "inLanguage": "he",
+            "genre": "פנטזיה לנוער",
+            "author": { "@@id": "@(StorePage.AuthorSite)/#author" }
+        },
+        {
+            "@@type": "Book",
+            "@@id": "@(StorePage.Origin)/#haneara-banikba",
+            "name": "עין המלך והנערה בנקבה",
+            "alternateName": "הנערה בנקבה",
+            "inLanguage": "he",
+            "position": 1,
+            "image": "@(StorePage.Origin)/media/book-covers/haneara-banikba.png",
+            "author": { "@@id": "@(StorePage.AuthorSite)/#author" },
+            "publisher": { "@@id": "@(StorePage.AuthorSite)/publishing#publisher" },
+            "isPartOf": { "@@id": "@(StorePage.Origin)/#series" }
+        },
+        {
+            "@@type": "Book",
+            "@@id": "@(StorePage.Origin)/#hayom-hashmini",
+            "name": "עין המלך והיום השמיני",
+            "alternateName": "היום השמיני",
+            "inLanguage": "he",
+            "position": 2,
+            "author": { "@@id": "@(StorePage.AuthorSite)/#author" },
+            "isPartOf": { "@@id": "@(StorePage.Origin)/#series" }
+        }
+    ]
+}
+</script>

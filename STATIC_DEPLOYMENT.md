@@ -34,11 +34,13 @@ C:\Dev\Playground\Codex\BookBoutique\dist
 
 Only public pages are exported. Admin pages are not included.
 
-During export, the app starts locally on a temporary port, requests the public pages, rewrites public links to static paths, and saves those responses into `dist`.
+During export, the app starts locally on a temporary port and snapshots the public pages into `dist`. Razor, canonical links and the sitemap share the clean URLs in `Models/StorePage.cs`. Cloudflare serves these from the corresponding HTML files. Preview via HTTP, not by opening the files directly.
+
+After export, run `node --test tests/bookstore-seo.mjs` with Node 22.12+ to check metadata, navigation, checkout links and HTTPS redirects.
 
 ## Deploy with GitHub Actions
 
-The production site is deployed as a Cloudflare Worker with static assets named `bookstore`.
+The production site is deployed as a Cloudflare Worker with static assets named `bookstore`. Its entry point, `api/bookstore.js`, redirects HTTP requests on the bookstore hostname to HTTPS before serving the assets. The order API has its own more specific route.
 
 The GitHub Actions workflow in `.github/workflows/deploy.yml` runs on every push to `main`:
 

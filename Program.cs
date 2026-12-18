@@ -48,9 +48,16 @@ webApp.Run();
 
 static void ConfigureServices(IServiceCollection services, IConfiguration configuration)
 {
+    services.Configure<RouteOptions>(options => options.LowercaseUrls = true);
     services.AddRazorPages(options =>
     {
-        options.Conventions.AddPageRoute("/OrderThanks", "/OrderThanks");
+        // Keep the original Razor routes as aliases for existing local links.
+        foreach (var page in BookBoutique.Models.StorePage.Pages)
+        {
+            if (page.Path != "/" && !page.Path.Equals(page.Page, StringComparison.OrdinalIgnoreCase))
+                options.Conventions.AddPageRoute(page.Page, page.Path);
+        }
+        options.Conventions.AddPageRoute("/BonusChapter", "/bonus/{slug}");
     });
     services.AddSingleton<BookBoutique.Services.PreorderStore>();
     services.AddSingleton<BookBoutique.Services.PdfPageImageRenderer>();

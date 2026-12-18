@@ -591,6 +591,15 @@ a {
   text-align: justify;
 }
 
+.author-site-link {
+  align-self: flex-start;
+  margin-top: 1rem;
+  color: var(--accent-dark);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
 .author-links-card {
   align-items: stretch;
   justify-content: space-between;

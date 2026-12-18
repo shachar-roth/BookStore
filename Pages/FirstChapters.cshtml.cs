@@ -1,5 +1,6 @@
 using BookBoutique.Models;
 using BookBoutique.Services;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace BookBoutique.Pages;
@@ -27,7 +28,7 @@ public class FirstChaptersModel : PageModel
                 Title = "זה סוף הפרקים החינמיים",
                 Text = "כדי להמשיך לקרוא את עין המלך, אפשר להזמין את הספר המלא",
                 ButtonText = "הזמן עכשיו",
-                ButtonUrl = "/Order"
+                ButtonUrl = Url.Page("/Order")!
             }
         };
     }

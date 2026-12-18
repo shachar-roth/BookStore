@@ -1,9 +1,19 @@
+@using BookBoutique.Models
+@{
+    var pageName = ViewContext.RouteData.Values["page"] as string;
+    var storePage = ViewData["StorePage"] as StorePage ?? StorePage.Pages.FirstOrDefault(p => p.Page == pageName);
+}
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@(ViewData["DocumentTitle"] ?? $"{ViewData["Title"]} - עין המלך")</title>
+    @if (storePage != null)
+    {
+        <link rel="canonical" href="@storePage.CanonicalUrl" />
+        <meta name="description" content="@storePage.Description" />
+    }
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -15,7 +25,7 @@
     <header>
         <div class="container site-header">
             <img class="series-icon" src="~/media/branding/series-icon.png" alt="" aria-hidden="true" />
-            @if (ViewContext.RouteData.Values["page"] as string == "/Index")
+            @if (pageName == "/Index")
             {
                 <h1 class="site-title">
                     <a class="navbar-brand" asp-area="" asp-page="/Index">@ViewData["Title"]</a>
@@ -34,6 +44,7 @@
         </main>
         <footer class="footer">
             <span>&copy; 2026 עין המלך</span>
+            <a href="@(StorePage.AuthorSite)/publishing">דיסלקציה מוצאים לאור</a>
             <a asp-area="" asp-page="/Privacy">פרטיות</a>
         </footer>
     </div>

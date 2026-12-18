@@ -1,9 +1,12 @@
 @page
 @model IndexModel
+@using BookBoutique.Models
 @{
     ViewData["Title"] = "עין המלך";
     ViewData["DocumentTitle"] = "עין המלך – סדרת פנטזיה לנוער מאת שקד שירה רוט";
 }
+
+<partial name="_BookStructuredData" />
 
 <section class="cinema-hero">
     <div class="cinema-frame">
@@ -24,7 +27,7 @@
     </div>
 
     <div class="book-grid">
-        <article class="store-book-card">
+        <article class="store-book-card" id="haneara-banikba">
             <div class="store-book-cover">
                 <img src="~/media/book-covers/haneara-banikba.png" alt="כריכת הספר הנערה בנקבה" />
             </div>
@@ -49,7 +52,7 @@
             </div>
         </article>
 
-        <article class="store-book-card">
+        <article class="store-book-card" id="hayom-hashmini">
             <div class="store-book-cover alt-cover">
                 <img src="~/media/book-covers/hayom-hashmini.png" alt="כריכת הספר היום השמיני" />
             </div>
@@ -126,6 +129,7 @@
             <p>
                 שקד שירה רוט מתגוררת עם בעלה ושלושת ילדיהם בבנימינה. היא דיסלקטית ואולפניסטית בדימוס. היא למדה קולנוע בסם–שפיגל בירושלים, עבדה בארט–טק, אוהבת לעשות יוגה, לצפות בסרטים, ולרכב עם ילדיה על גלגליות.
             </p>
+            <a class="author-site-link" href="@(StorePage.AuthorSite)/">לאתר של שקד שירה רוט</a>
         </article>
 
         <article class="author-info-card author-links-card">

@@ -2,6 +2,10 @@
 @model BookBoutique.Pages.BonusChapterModel
 @{
     ViewData["Title"] = Model.Item?.Title ?? "פרק בלעדי";
+    if (Model.Item != null)
+    {
+        ViewData["StorePage"] = BookBoutique.Models.StorePage.Chapter(BonusChapterModel.CreateSlug(Model.Item), Model.Item);
+    }
 }
 
 @if (Model.Item is null)
