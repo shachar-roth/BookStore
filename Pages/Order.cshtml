@@ -3,8 +3,42 @@
 @{
     ViewData["Title"] = "עין המלך והנערה בנקבה";
     ViewData["DocumentTitle"] = "עין המלך והנערה בנקבה | רכישת הספר מאת שקד שירה רוט";
+    const int printPrice = 60;
+    const string synopsis = "נוגה בת ה־16 לא מבינה איך דווקא היא, נערה עם דיסלקציה שמתקשה בלימודים, התקבלה לאולפנה היוקרתית בארץ. " +
+        "כשהיא מגלה שבמשפחה שלה עובר כוח עתיק, נדמה לה שסוף סוף תוכל להצליח. אבל מה המחיר שתצטרך לשלם כדי להשתמש בו?";
     const string reviewUrl = "https://quillgrill.wordpress.com/2026/10/12/עין-המלך-והנערה-בנקבה-שקד-שירה-רוט/";
 }
+
+<script type="application/ld+json">
+{
+    "@@context": "https://schema.org",
+    "@@type": ["Product", "Book"],
+    "@@id": "@(StorePage.Origin)/#haneara-banikba",
+    "name": @Json.Serialize(ViewData["Title"]),
+    "description": @Json.Serialize(synopsis),
+    "image": "@(StorePage.Origin)/media/book-covers/haneara-banikba.png",
+    "isbn": "@StorePage.FirstBookPrintIsbn.Replace("-", "")",
+    "numberOfPages": @StorePage.FirstBookPrintPages,
+    "inLanguage": "he",
+    "author": {
+        "@@type": "Person",
+        "@@id": "@(StorePage.AuthorSite)/#author",
+        "name": "שקד שירה רוט"
+    },
+    "publisher": {
+        "@@type": "Organization",
+        "@@id": "@(StorePage.AuthorSite)/publishing#publisher",
+        "name": "דיסלקציה מוצאים לאור"
+    },
+    "offers": {
+        "@@type": "Offer",
+        "url": "@(StorePage.Origin)/order",
+        "price": @printPrice,
+        "priceCurrency": "ILS",
+        "availability": "https://schema.org/InStock"
+    }
+}
+</script>
 
 <article class="book-product" aria-labelledby="book-title">
     <header class="product-heading">
@@ -20,14 +54,11 @@
         </a>
     </div>
 
-    <p class="product-synopsis">
-        נוגה בת ה־16 לא מבינה איך דווקא היא, נערה עם דיסלקציה שמתקשה בלימודים, התקבלה לאולפנה היוקרתית בארץ.
-        כשהיא מגלה שבמשפחה שלה עובר כוח עתיק, נדמה לה שסוף סוף תוכל להצליח. אבל מה המחיר שתצטרך לשלם כדי להשתמש בו?
-    </p>
+    <p class="product-synopsis">@synopsis</p>
 
     <div class="product-formats">
         <section>
-            <h2>ספר מודפס <span>60 ₪</span></h2>
+            <h2>ספר מודפס <span>@printPrice ₪</span></h2>
             <div class="print-options">
                 <a asp-page="/OrderDetails" asp-route-bookType="physical" asp-route-deliveryMethod="self-pickup">
                     <strong>להזמנה באיסוף עצמי</strong>

@@ -5,6 +5,7 @@ import worker from "../api/bookstore.js";
 
 const origin = "https://ein-hamelech.shakedshira.com";
 const read = file => readFileSync(new URL("../dist/" + file, import.meta.url), "utf8");
+const structuredData = html => JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/)[1]);
 
 test("every public page has a clean canonical and a distinct Hebrew description", () => {
   const urls = new Set();
@@ -34,8 +35,7 @@ test("every public page has a clean canonical and a distinct Hebrew description"
 
 test("the series and books reference the visible author and publisher", () => {
   const home = read("index.html");
-  const json = home.match(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/)[1];
-  const graph = JSON.parse(json)["@graph"];
+  const graph = structuredData(home)["@graph"];
   const get = type => graph.find(item => item["@type"] === type);
   for (const type of ["Person", "Organization"])
     assert(home.includes('href="' + get(type).url + '"'));
@@ -83,6 +83,27 @@ test("the order page identifies the book and links to the sample and digital edi
   assert(html.includes('src="media/book-covers/haneara-banikba.png"'));
   assert(html.includes('href="/first-chapters"'));
   assert(html.includes('href="https://www.e-vrit.co.il/product/40504/"'));
+});
+
+test("the order page offers only the printed book at the displayed checkout price", () => {
+  const html = read("order.html");
+  const product = structuredData(html);
+  const book = structuredData(read("index.html"))["@graph"].find(item => item.isbn);
+  assert.equal(product["@context"], "https://schema.org");
+  assert.deepEqual(product["@type"], ["Product", "Book"]);
+  for (const field of ["@id", "name", "image", "isbn", "numberOfPages", "inLanguage"])
+    assert.equal(product[field], book[field], field);
+  for (const field of ["author", "publisher"])
+    assert.equal(product[field]["@id"], book[field]["@id"]);
+  const visible = html.replace(/&#x([\da-f]+);/gi, (_, hex) => String.fromCodePoint(parseInt(hex, 16)));
+  assert(visible.includes('<p class="product-synopsis">' + product.description + '</p>'));
+  const offer = product.offers;
+  assert.equal(offer["@type"], "Offer");
+  assert.equal(offer.url, origin + "/order");
+  assert.equal(offer.priceCurrency, "ILS");
+  assert.equal(offer.availability, "https://schema.org/InStock");
+  assert(visible.includes('ספר מודפס <span>' + offer.price + ' ₪</span>'));
+  assert(read("order-details.html").includes('data-order-unit-price>' + offer.price + '</span>'));
 });
 
 test("reader and checkout keep order routes and delivery parameters", () => {
