@@ -27,6 +27,11 @@ else if (post != null)
         {
             <p>@paragraph</p>
         }
+        @if (post.Category.Trim() == "עין המלך")
+        {
+            <p>עוד לא פגשתם את נוגה? אפשר <a href="@Site.Sample">לקרוא שישה פרקים בחינם</a>
+                או <a href="@Site.FirstBook">להזמין את הספר הראשון בסדרה, ״עין המלך והנערה בנקבה״</a>.</p>
+        }
         <div class="actions">
             @if (post.Source != null)
             {

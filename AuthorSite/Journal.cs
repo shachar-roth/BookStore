@@ -8,6 +8,8 @@ public static class Site
 {
     public const string Root = "https://shakedshira.com";
     public const string Books = "https://ein-hamelech.shakedshira.com";
+    public const string FirstBook = Books + "/order";
+    public const string Sample = Books + "/first-chapters";
     public const string Newsletter = "https://shakedshira.minisite.ms/5";
     public const string TikTok = "https://www.tiktok.com/@shakedshiraroth";
 }
