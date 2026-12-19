@@ -46,6 +46,10 @@ test("the series and books reference the visible author and publisher", () => {
     assert.equal(book.isPartOf["@id"], get("BookSeries")["@id"]);
   }
   assert.equal(books[0].publisher["@id"], get("Organization")["@id"]);
+  assert.equal(books[0].isbn, "9789655960082");
+  assert.equal(books[0].numberOfPages, 313);
+  assert.equal(books[1].isbn, undefined);
+  assert.equal(books[1].numberOfPages, undefined);
 });
 
 test("the HTML sample contains the introduction and all six chapters without JavaScript", () => {
@@ -68,6 +72,17 @@ test("the HTML sample contains the introduction and all six chapters without Jav
   assert.doesNotMatch(article, /\uFFFD/);
   assert.match(article, /שנת 586 לפני הספירה/);
   assert.match(article, /מה הוא מסתיר\?[\s\S]+href="\/order"/);
+});
+
+test("the order page identifies the book and links to the sample and digital edition", () => {
+  const html = read("order.html").replace(/&#x([\da-f]+);/gi, (_, hex) => String.fromCodePoint(parseInt(hex, 16)));
+  assert.match(html, /<title>עין המלך והנערה בנקבה.*שקד שירה רוט<\/title>/);
+  assert.match(html, /<h1[^>]*>עין המלך והנערה בנקבה<\/h1>/);
+  assert(html.includes('<bdi dir="ltr">978-965-596-008-2</bdi>'));
+  assert(html.includes("מהדורה מודפסת: 313 עמודים"));
+  assert(html.includes('src="media/book-covers/haneara-banikba.png"'));
+  assert(html.includes('href="/first-chapters"'));
+  assert(html.includes('href="https://www.e-vrit.co.il/product/40504/"'));
 });
 
 test("reader and checkout keep order routes and delivery parameters", () => {

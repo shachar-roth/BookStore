@@ -4,6 +4,8 @@ public sealed record StorePage(string Page, string Path, string Description, boo
 {
     public const string Origin = "https://ein-hamelech.shakedshira.com";
     public const string AuthorSite = "https://shakedshira.com";
+    public const string FirstBookPrintIsbn = "978-965-596-008-2";
+    public const int FirstBookPrintPages = 313;
     public string CanonicalUrl => Origin + Path;
     public string OutputPath => Path == "/" ? "index.html" : Path[1..] + ".html";
 

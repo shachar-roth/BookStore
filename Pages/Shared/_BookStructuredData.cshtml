@@ -30,6 +30,8 @@
             "@@id": "@(StorePage.Origin)/#haneara-banikba",
             "name": "עין המלך והנערה בנקבה",
             "alternateName": "הנערה בנקבה",
+            "isbn": "@StorePage.FirstBookPrintIsbn.Replace("-", "")",
+            "numberOfPages": @StorePage.FirstBookPrintPages,
             "inLanguage": "he",
             "position": 1,
             "image": "@(StorePage.Origin)/media/book-covers/haneara-banikba.png",

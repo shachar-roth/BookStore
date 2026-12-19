@@ -1,46 +1,61 @@
 @page "/Order"
+@using BookBoutique.Models
 @{
-    ViewData["Title"] = "אפשרויות הזמנה";
+    ViewData["Title"] = "עין המלך והנערה בנקבה";
+    ViewData["DocumentTitle"] = "עין המלך והנערה בנקבה | רכישת הספר מאת שקד שירה רוט";
+    const string reviewUrl = "https://quillgrill.wordpress.com/2026/10/12/עין-המלך-והנערה-בנקבה-שקד-שירה-רוט/";
 }
 
-<section class="simple-page order-page order-options-page">
-    <h1>איך תרצו לקרוא את הספר?</h1>
-    <p>
-        בחרו בין עותק מודפס להזמנה באתר לבין עותק דיגיטלי לרכישה באתר עברית.
+<article class="book-product" aria-labelledby="book-title">
+    <header class="product-heading">
+        <h1 id="book-title">@ViewData["Title"]</h1>
+        <p>מאת <a href="@(StorePage.AuthorSite)/">שקד שירה רוט</a></p>
+    </header>
+
+    <div class="product-preview">
+        <img src="~/media/book-covers/haneara-banikba.png" alt="כריכת עין המלך והנערה בנקבה" width="994" height="1163" />
+        <a class="btn btn-secondary-outline" asp-page="/FirstChapters">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 4v15q5-1 10 2 5-3 10-2V4q-5-1-10 2v15"/></svg>
+            לקריאת שישה פרקים בחינם
+        </a>
+    </div>
+
+    <p class="product-synopsis">
+        נוגה בת ה־16 לא מבינה איך דווקא היא, נערה עם דיסלקציה שמתקשה בלימודים, התקבלה לאולפנה היוקרתית בארץ.
+        כשהיא מגלה שבמשפחה שלה עובר כוח עתיק, נדמה לה שסוף סוף תוכל להצליח. אבל מה המחיר שתצטרך לשלם כדי להשתמש בו?
     </p>
 
-    <div class="order-options-grid">
-        <article class="order-option-card">
-            <div>
-                <h2>ספר מודפס</h2>
-                <p class="order-price">60 ש"ח</p>
-                <p>עותק מודפס של <strong>הנערה בנקבה</strong>.</p>
-            </div>
-
-            <div class="order-suboptions">
-                <a class="order-suboption" asp-page="/OrderDetails" asp-route-bookType="physical" asp-route-deliveryMethod="self-pickup">
-                    <strong>איסוף עצמי מבנימינה</strong>
-                    <span>ללא עלות משלוח</span>
+    <div class="product-formats">
+        <section>
+            <h2>ספר מודפס <span>60 ₪</span></h2>
+            <div class="print-options">
+                <a asp-page="/OrderDetails" asp-route-bookType="physical" asp-route-deliveryMethod="self-pickup">
+                    <strong>להזמנה באיסוף עצמי</strong>
+                    <span>מבנימינה, ללא עלות</span>
                 </a>
-
-                <a class="order-suboption" asp-page="/OrderDetails" asp-route-bookType="physical" asp-route-deliveryMethod="israel-mail">
-                    <strong>משלוח בדואר ישראל</strong>
-                    <span>חינם לכבוד ההשקה</span>
+                <a asp-page="/OrderDetails" asp-route-bookType="physical" asp-route-deliveryMethod="israel-mail">
+                    <strong>להזמנה בדואר ישראל</strong>
+                    <span>משלוח חינם לכבוד ההשקה</span>
                 </a>
             </div>
-        </article>
-
-        <article class="order-option-card order-option-card-digital">
-            <div>
-                <h2>עותק דיגיטלי באתר עברית</h2>
-                <p class="order-price">27 ש"ח</p>
-                <p>הזמנת העותק הדיגיטלי והקריאה בו מתבצעות דרך אתר עברית.</p>
-            </div>
-
-            <a class="btn btn-accent"
-               href="https://www.e-vrit.co.il/product/40504/"
-               target="_blank"
-               rel="noopener noreferrer">להזמנת עותק דיגיטלי באתר עברית</a>
-        </article>
+        </section>
+        <section>
+            <h2>ספר דיגיטלי <span>27 ₪</span></h2>
+            <a class="btn btn-secondary-outline" href="https://www.e-vrit.co.il/product/40504/" target="_blank" rel="noopener noreferrer">
+                לרכישה ולקריאה באתר עברית
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4H4v10M4 4l12 12M20 8v12H4v-2"/></svg>
+            </a>
+        </section>
     </div>
-</section>
+
+    <div class="product-details">
+        <p>הספר הראשון בסדרת הפנטזיה לנוער ״עין המלך״</p>
+        <p>הוצאת <a href="@(StorePage.AuthorSite)/publishing">דיסלקציה מוצאים לאור</a>, 2026</p>
+        <p>מהדורה מודפסת: @StorePage.FirstBookPrintPages עמודים</p>
+        <p>מסת״ב: <bdi dir="ltr">@StorePage.FirstBookPrintIsbn</bdi></p>
+    </div>
+    <figure class="product-review">
+        <blockquote cite="@reviewUrl">״הסיפור עצמו הוא לא רק מקורי אלא גם מאוד קריא ומקסים״</blockquote>
+        <figcaption>ניצן כהן, <a href="@reviewUrl">לסקירה המלאה בבלוג ״פולמוס במשיכת קולמוס״</a></figcaption>
+    </figure>
+</article>
